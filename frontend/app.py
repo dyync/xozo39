@@ -2261,7 +2261,7 @@ def create_app():
 
                 with gr.Row(visible=False) as row_video_out:
                     video_output = gr.Video(value=f'{VIDEO_DEFAULT}', label="Video", show_label=False)
-
+                    video_path = gr.Textbox()
                 with gr.Row(visible=True) as row_video_prompt:
                     video_input_toggle=gr.Radio(["new", "upload"], value="new", label="Select input", info="Generate a new image for input or use an existing one")
 
