@@ -2246,58 +2246,64 @@ def create_app():
                     image_generate_btn = gr.Button("Image generate")
                 
                 with gr.Row(visible=True) as row_image:
-                    with gr.Column(scale=2):
-                        with gr.Accordion(("Settings"), open=True, visible=True) as acc_image_settings:
-                            image_model=gr.Dropdown(defaults_frontend['image_models'], label="Model ID", info="Select a Image model")
-                            
-                            image_device=gr.Radio(["cpu", "cuda"], value="cuda", label="Select architecture", info="Your system supports CUDA!. Make sure all drivers installed. /checkcuda if cuda")
-                            image_compute_type=gr.Radio(["torch.float16", "torch.float32"], value="torch.float16", label="Compute type", info="Select a compute type")
+                    with gr.Accordion(("Settings"), open=False, visible=True) as acc_image_settings:
+                        image_model=gr.Dropdown(defaults_frontend['image_models'], label="Model ID", info="Select a Image model")
+                        
+                        image_device=gr.Radio(["cpu", "cuda"], value="cuda", label="Select architecture", info="Your system supports CUDA!. Make sure all drivers installed. /checkcuda if cuda")
+                        image_compute_type=gr.Radio(["torch.float16", "torch.float32"], value="torch.float16", label="Compute type", info="Select a compute type")
                 
-                    with gr.Column(scale=1):
-                        with gr.Row() as row_image_output:
-                            image_path = gr.Textbox(visible=True)
                                             
             with gr.TabItem("Video", id=3):
+
+
+
+
+
                 with gr.Row(visible=False) as row_video_out:
                     video_output = gr.Video(value=f'{VIDEO_DEFAULT}', label="Video", show_label=False)
-                with gr.Row(visible=True) as row_video:
-                    with gr.Column(scale=2):
-                        with gr.Accordion(("Video"), open=True, visible=True) as acc_video:
 
-                            video_input_toggle=gr.Radio(["new", "upload"], value="new", label="Select input", info="Generate a new image for input or use an existing one")
-                            
+                with gr.Row(visible=True) as row_video_prompt:
+                    video_input_toggle=gr.Radio(["new", "upload"], value="new", label="Select input", info="Generate a new image for input or use an existing one")
 
-                            video_input_new = gr.Textbox(placeholder=f'Two dragons fighting in space', value=f'Two dragons fighting in space', label="Video prompt", show_label=True, visible=True, lines=3)
+                    video_input_new = gr.Textbox(placeholder=f'Two dragons fighting in space', value=f'Two dragons fighting in space', label="Video prompt", show_label=True, visible=True, lines=3)
 
-                            video_input_upload = gr.Image(label="Upload Image", type="filepath")
+                    video_input_upload = gr.Image(label="Upload Image", type="filepath")
 
 
-                            video_image = gr.Textbox(placeholder=f'dragon.png', value=f'dragon.png', label="Video promImaget", show_label=True, visible=True)
-
-
-
-
-                            video_model=gr.Dropdown(defaults_frontend['video_models'], label="Model ID", info="Select a Video model")
-
-                            video_device=gr.Radio(["cuda"], value="cuda", label="Select architecture", info="Your system supports CUDA!. Make sure all drivers installed. /checkcuda if cuda")
-
-                            video_compute_type=gr.Radio(["torch.float16","torch.float32"], value="torch.float16", label="Compute type", info="Select a compute type")
-
-                            video_variant=gr.Radio(["fp16"], value="fp16", label="Variant", info="Select a variant type")
-
-                            video_decode_chunk_size=gr.Slider(8, 24, step=4, value=8, label="decode_chunk_size", info=f"Choose decode_chunk_size.")
-
-                            video_motion_bucket_id=gr.Slider(100, 540, step=20, value=180, label="motion_bucket_id", info=f"Choose motion_bucket_id.")
-
-                            video_noise_aug_strength=gr.Slider(0.1, 0.9, step=0.1, value=0.1, label="noise_aug_strength", info=f"Choose noise_aug_strength.")
-
-                            video_fps=gr.Slider(1, 30, step=1, value=10, label="video_fps", info=f"Choose video_fps.")
+                with gr.Row() as row_video_generate:
+                    video_generate_btn = gr.Button("Video generate")
                 
-                    with gr.Column(scale=1):
-                        with gr.Row() as row_video_output:
-                            video_path = gr.Textbox(visible=True)
-                        with gr.Row() as row_video_generate:
-                            video_generate_btn = gr.Button("Video generate")
+                with gr.Row(visible=True) as row_video:
+                    with gr.Accordion(("Settings"), open=False, visible=True) as acc_video:
+
+                        video_image = gr.Textbox(placeholder=f'dragon.png', value=f'dragon.png', label="Video promImaget", show_label=True, visible=True)
+
+
+                        video_model=gr.Dropdown(defaults_frontend['video_models'], label="Model ID", info="Select a Video model")
+
+                        video_device=gr.Radio(["cuda"], value="cuda", label="Select architecture", info="Your system supports CUDA!. Make sure all drivers installed. /checkcuda if cuda")
+
+                        video_compute_type=gr.Radio(["torch.float16","torch.float32"], value="torch.float16", label="Compute type", info="Select a compute type")
+
+                        video_variant=gr.Radio(["fp16"], value="fp16", label="Variant", info="Select a variant type")
+
+                        video_decode_chunk_size=gr.Slider(8, 24, step=4, value=8, label="decode_chunk_size", info=f"Choose decode_chunk_size.")
+
+                        video_motion_bucket_id=gr.Slider(100, 540, step=20, value=180, label="motion_bucket_id", info=f"Choose motion_bucket_id.")
+
+                        video_noise_aug_strength=gr.Slider(0.1, 0.9, step=0.1, value=0.1, label="noise_aug_strength", info=f"Choose noise_aug_strength.")
+
+                        video_fps=gr.Slider(1, 30, step=1, value=10, label="video_fps", info=f"Choose video_fps.")
+
+
+
+
+                          
+
+
+
+
+                
                                     
             with gr.TabItem("Interface", id=4):
                 with gr.Row(visible=True) as row_interface:
